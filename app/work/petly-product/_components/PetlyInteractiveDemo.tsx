@@ -1,8 +1,9 @@
 "use client";
 
-import Image from "next/image";
+import { BasePathImage as Image } from "@/components/ui/BasePathImage";
 import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/lib/i18n";
+import { withBasePath } from "@/lib/base-path";
 import styles from "../petly-product.module.css";
 
 type DemoLanguage = "zh" | "en";
@@ -34,7 +35,7 @@ export function PetlyInteractiveDemo() {
   const { t } = useLanguage();
   const frameRef = useRef<HTMLIFrameElement>(null);
   const [language, setLanguage] = useState<DemoLanguage>("zh");
-  const [demoSource, setDemoSource] = useState("/petly-demo/index.html#/home");
+  const [demoSource, setDemoSource] = useState(() => withBasePath("/petly-demo/index.html#/home"));
   const [reloadKey, setReloadKey] = useState(0);
   const [currentRoute, setCurrentRoute] = useState("Home");
   const [activePet, setActivePet] = useState("Milo");
@@ -58,12 +59,12 @@ export function PetlyInteractiveDemo() {
     const currentHash = frameRef.current?.contentWindow?.location.hash || "#/home";
     const page = nextLanguage === "en" ? "index-en.html?lang=en" : "index.html";
     setLanguage(nextLanguage);
-    setDemoSource(`/petly-demo/${page}${currentHash}`);
+    setDemoSource(withBasePath(`/petly-demo/${page}${currentHash}`));
   }
 
   function restart() {
     const page = language === "en" ? "index-en.html?lang=en" : "index.html";
-    setDemoSource(`/petly-demo/${page}#/home`);
+    setDemoSource(withBasePath(`/petly-demo/${page}#/home`));
     setReloadKey((value) => value + 1);
   }
 

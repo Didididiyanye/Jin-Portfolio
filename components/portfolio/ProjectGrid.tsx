@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { BasePathImage as Image } from "@/components/ui/BasePathImage";
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
 import { useRef, useState, type FocusEvent, type PointerEvent } from "react";
 import type { Project } from "@/lib/projects";

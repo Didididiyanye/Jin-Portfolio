@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { BasePathImage as Image } from "@/components/ui/BasePathImage";
 
 export type GalleryImage = {
   src: string;

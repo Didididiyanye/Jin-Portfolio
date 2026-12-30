@@ -1,11 +1,12 @@
 "use client";
 
-import Image from "next/image";
+import { BasePathImage as Image } from "@/components/ui/BasePathImage";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useRef, type KeyboardEvent } from "react";
 import styles from "../micro-world.module.css";
 import { useMicroWorldPage } from "./MicroWorldPageContext";
 import { useLanguage } from "@/lib/i18n";
+import { withBasePath } from "@/lib/base-path";
 
 export type MicroWorldPage = {
   id: string;
@@ -50,7 +51,7 @@ export function MicroWorldBrowser({ pages }: MicroWorldBrowserProps) {
   function preloadPage(index: number) {
     if (typeof window === "undefined") return;
     const image = new window.Image();
-    image.src = pages[index].image.src;
+    image.src = withBasePath(pages[index].image.src);
   }
 
   function selectPage(index: number) {
@@ -158,7 +159,7 @@ export function MicroWorldBrowser({ pages }: MicroWorldBrowserProps) {
               </div>
               <figcaption className={styles.viewerCaption}>
                 <span>{t("The full Figma page is shown at up to 700px CSS width with its original ratio and crop.")}</span>
-                <a href={activePage.image.src} target="_blank" rel="noreferrer">{t("Open full image")} ↗</a>
+                <a href={withBasePath(activePage.image.src)} target="_blank" rel="noreferrer">{t("Open full image")} ↗</a>
               </figcaption>
             </motion.figure>
           </AnimatePresence>

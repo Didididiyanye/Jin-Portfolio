@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { BasePathImage as Image } from "@/components/ui/BasePathImage";
 import Link from "next/link";
 import { ArrowUpRight } from "@/components/ui/ArrowUpRight";
 import { useLanguage } from "@/lib/i18n";

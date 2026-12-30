@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { BasePathImage as Image } from "@/components/ui/BasePathImage";
 import { ArrowUpRight } from "@/components/ui/ArrowUpRight";
 import { useMicroWorldPage } from "./MicroWorldPageContext";
 import type { MicroWorldPage } from "./MicroWorldBrowser";

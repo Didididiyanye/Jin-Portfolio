@@ -1,11 +1,12 @@
 "use client";
 
-import Image from "next/image";
+import { BasePathImage as Image } from "@/components/ui/BasePathImage";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useRef, type KeyboardEvent } from "react";
 import styles from "../y2k.module.css";
 import { useY2KPage } from "./Y2KPageContext";
 import { useLanguage } from "@/lib/i18n";
+import { withBasePath } from "@/lib/base-path";
 
 export type Y2KPage = {
   id: string;
@@ -51,7 +52,7 @@ export function Y2KPageArchive({ pages }: Y2KPageArchiveProps) {
   function preloadPage(index: number) {
     if (typeof window === "undefined") return;
     const image = new window.Image();
-    image.src = pages[index].image.src;
+    image.src = withBasePath(pages[index].image.src);
   }
 
   function selectPage(index: number) {
@@ -159,7 +160,7 @@ export function Y2KPageArchive({ pages }: Y2KPageArchiveProps) {
               </div>
               <figcaption className={styles.viewerCaption}>
                 <span>{t("The full Figma page is shown at its original ratio with no crop or reconstruction.")}</span>
-                <a href={activePage.image.src} target="_blank" rel="noreferrer">{t("Open full image")} ↗</a>
+                <a href={withBasePath(activePage.image.src)} target="_blank" rel="noreferrer">{t("Open full image")} ↗</a>
               </figcaption>
             </motion.figure>
           </AnimatePresence>

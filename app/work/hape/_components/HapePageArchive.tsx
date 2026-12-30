@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { BasePathImage as Image } from "@/components/ui/BasePathImage";
 import { useRef, type KeyboardEvent } from "react";
 import styles from "../hape.module.css";
 import { useHapePage } from "./HapePageContext";

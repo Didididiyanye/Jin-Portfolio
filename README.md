@@ -43,10 +43,9 @@ Open [http://localhost:3000](http://localhost:3000).
 ```bash
 npm run typecheck
 npm run build
-npm run start
 ```
 
-No environment variables are required for the current version.
+`npm run build` creates a static export in `out/`. For a local production preview, serve the generated files with any static file server.
 
 ## Project structure
 
@@ -55,12 +54,24 @@ app/          Next.js routes and page-specific styles
 components/   Shared layout, interaction and case-study components
 lib/          Project data, translations and site content
 public/       Images, icons and static assets used by the website
+.github/      GitHub Pages deployment workflow
 ```
 
 ## Deployment
 
-The project is ready to deploy to Vercel or any environment that can run Next.js.  
-If GitHub is used as the source repository, connect the repository to Vercel for automatic deployments.
+The repository is configured for automatic GitHub Pages deployment through GitHub Actions.
+
+1. Push changes to the `main` branch.
+2. In GitHub, open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions** if it is not set already.
+3. The workflow runs `npm run typecheck`, builds the static site, and deploys `out/`.
+
+Expected site address:
+
+```text
+https://didididiyanye.github.io/Jin-Portfolio/
+```
+
+The workflow passes the repository base path to the build automatically, so project images, case-study routes and the PETLY prototype continue to work under `/Jin-Portfolio/`.
 
 ## Author
 
