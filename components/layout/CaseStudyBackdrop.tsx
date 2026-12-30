@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { projects } from "@/lib/projects";
+import { normalizePathname } from "@/lib/pathname";
 import styles from "./case-study-backdrop.module.css";
 
 gsap.registerPlugin(useGSAP);
@@ -18,7 +19,7 @@ const MonumentScene = dynamic(
 const ignoreSelection = () => {};
 
 export function CaseStudyBackdrop() {
-  const pathname = usePathname();
+  const pathname = normalizePathname(usePathname());
   const isCaseStudy = projects.some((project) => project.href === pathname);
   const [canvasMounted, setCanvasMounted] = useState(isCaseStudy);
   const [canvasReady, setCanvasReady] = useState(false);

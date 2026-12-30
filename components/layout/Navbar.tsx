@@ -8,6 +8,7 @@ import { site } from "@/lib/site";
 import { projects } from "@/lib/projects";
 import { ArrowUpRight } from "@/components/ui/ArrowUpRight";
 import { useLanguage } from "@/lib/i18n";
+import { normalizePathname } from "@/lib/pathname";
 import { LanguageToggle } from "./LanguageToggle";
 import styles from "./navbar.module.css";
 
@@ -38,7 +39,7 @@ const caseSectionLinks = [
 ];
 
 export function Navbar() {
-  const pathname = usePathname();
+  const pathname = normalizePathname(usePathname());
   const { t } = useLanguage();
   const [open, setOpen] = useState(false);
   const [theme, setTheme] = useState<"day" | "night">("day");

@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
+import { normalizePathname } from "@/lib/pathname";
 import zhExtraMap from "./i18n-extra.json";
 import zhOverrides from "./i18n-zh-overrides.json";
 
@@ -379,7 +380,7 @@ type LanguageContextValue = {
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const pathname = usePathname();
+  const pathname = normalizePathname(usePathname());
   const [language, setLanguageState] = useState<Language>("en");
   const [ready, setReady] = useState(false);
 

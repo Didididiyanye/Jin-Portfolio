@@ -6,6 +6,7 @@ import { site } from "@/lib/site";
 import { ArrowUpRight } from "@/components/ui/ArrowUpRight";
 import { GmailIcon, QqMailIcon } from "@/components/ui/MailBrandIcons";
 import { useLanguage } from "@/lib/i18n";
+import { normalizePathname } from "@/lib/pathname";
 import styles from "./footer.module.css";
 
 type StampTone = "hape" | "micro-world" | "petly" | "y2k";
@@ -56,7 +57,7 @@ function CaseStampLinks({ label, tone }: { label: string; tone: StampTone }) {
 
 export function Footer() {
   const { language, t } = useLanguage();
-  const pathname = usePathname();
+  const pathname = normalizePathname(usePathname());
   const stampTone = stampTones[pathname];
   const showContactHeading = language !== "zh" || Boolean(stampTone);
   const compactFooter = language === "zh" && !stampTone ? "true" : undefined;
